@@ -1,0 +1,15 @@
+# Stage 00 CPU checks only. Import-verified dependencies, not a tested lockfile.
+# Use the existing Colab environment first. Select the CPU build of torch.
+torch
+numpy
+pandas
+rasterio
+pyproj
+shapely
+geopandas
+matplotlib
+scipy
+scikit-learn
+
+# Storage probe (available in the initial Colab audit, version pending)
+psutil
