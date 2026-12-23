@@ -1,0 +1,51 @@
+# Local system and editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.log
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service_account*.json
+token.json
+
+# Private records and generated workspace contents
+/00_project_management/
+/01_environment/runtime_reports/
+/02_data/
+/06_experiments/
+/07_models/
+/08_results/
+/09_figures/
+/10_reports/
+/11_verification/
+
+# Large files produced outside the standard directories
+*.tif
+*.tiff
+*.zip
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.npy
+*.npz
+wandb/
+mlruns/
