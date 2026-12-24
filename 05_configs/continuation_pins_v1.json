@@ -1,0 +1,12 @@
+{
+  "04_src/geospatial/checkpoint_v3.py": "1523affadc2050f4e46afd65fb2c3c4473630785f97b456a03a6dee75f81db6c",
+  "tests/scientific/continuation_controls_v1.py": "da5d9d8a411e037a32b9b9717f6fd102bd25b633e58eaf0a32262d48a7f5d708",
+  "05_configs/stage02_v1.json": "de7ff62b720b15bd65e5d832955c88e6f21dfed75d68787e6eb973efea464a11",
+  "05_configs/stage02_continuation_v1.md": "fbeb33c81435737913226240d5f954d2d6254c23917d860b22d03c4f11a06e6b",
+  "00_project_management/master_charter/FloodShift_Master_Record_004.md": "62baa26d3bd19c7a6633461500b341c5fc8488d13fd039d4e602ea6d2c449ab7",
+  "00_project_management/decision_logs/FloodShift_Scientific_Decisions_004.md": "75af089d6261c8d21c6505bf17a83c115be22de0a2be82061a5ae9beb50e3054",
+  "00_project_management/stage_reports/FloodShift_Stage_02_Master_Review.md": "a29eff71219cad0532dbe0c326771ad656561552342b1a2638961405ec3f3b49",
+  "00_project_management/execution_prompts/FloodShift_Stage_02_Continuation.txt": "e88ed85a002a2070847f78b08ec5fb6d62c5b32d5731fa1435810894180c0dc5",
+  "00_project_management/execution_prompts/FloodShift_Stage_02_Prompt.txt": "0e8abfaa710c1f0f2c62cb85295dd1d663105892aa2d295429b0b5e8f7994307",
+  "02_data/metadata/5952ee373f64fdb2a8f45705d78e78d44a62afcd_README.md.bin": "27cf07af038cf68e8e55e3be48b9e5e7b6f4901197f4de07442fc8980555f8bf"
+}
