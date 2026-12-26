@@ -2,9 +2,9 @@
 
 How does adding surface elevation and slope to Sentinel-1 radar imagery change temporary floodwater maps for unseen floods? FloodShift also asks whether predicted flood probabilities become more reliable.
 
-**24 December 2026 · Stage 02 partially complete · Diagnostics only**
+**26 December 2026 · Stage 02 diagnostics complete · Real-data validation pending**
 
-The 47 development tiles passed numerical grid checks. Physical alignment remains unresolved, and radar coverage losses vary by class and area. Gate 1 remains conditionally passed. Gate 2 is pending. Stage 03, real feature stacks, patch generation from real imagery and real-data loader validation remain on hold. No models have been trained or evaluated.
+FloodShift evaluates the grids supplied with GEOID-Flood. The audit found substantial differences in coverage across water classes and locations. Independent physical alignment remains unverified. Gate 1 remains conditional, Gate 2 is pending and Stage 03 has not started. No flood model has been trained or evaluated.
 
 ## What the dataset audit revealed
 
@@ -28,16 +28,16 @@ Only the official **EMSR712** sample was downloaded. All 518 files (1,281,022,25
 
 ### Coverage depends on class and location
 
-Requiring finite, positive power in all four radar bands and valid elevation retained **30,104,510 of 30,158,841 eligible pixels** before slope processing. The overall loss of 0.18% hides larger losses over water.
+The provisional comparison requires positive finite power in all four radar channels, supported elevation and a complete 3 × 3 slope neighborhood. It retains **29,993,531 of 30,158,841 eligible tile pixels (99.452%)**. Both radar-only and terrain-assisted models must use the same locations for paired scoring.
 
-| Reference class | Eligible pixels | Pixels lost | Loss rate |
-| --- | ---: | ---: | ---: |
-| Background | 28,377,652 | 15,785 | 0.056% |
-| Permanent water | 566,258 | 26,895 | 4.750% |
-| Temporary floodwater | 1,214,931 | 11,651 | 0.959% |
-| **Total** | **30,158,841** | **54,331** | **0.180%** |
+| Reference class | Eligible | Radar and elevation exclusions | Additional border exclusions | Retained | Total loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Background | 28,377,652 | 15,785 | 104,197 | 28,257,670 | 0.423% |
+| Permanent water | 566,258 | 26,895 | 2,406 | 536,957 | 5.175% |
+| Temporary floodwater | 1,214,931 | 11,651 | 4,376 | 1,198,904 | 1.319% |
+| **Total** | **30,158,841** | **54,331** | **110,979** | **29,993,531** | **0.548%** |
 
-Temporary floodwater loss reached **4.189% in area 10 and 0.113% in area 3**. Event-time VH zeros alone accounted for 11,443 of the 11,651 lost flood pixels. This shows selective coverage. Its effect on future model scores remains unknown.
+Flood losses reached **4.560% in area 10 and 0.470% in area 3**. Event VH alone accounted for 11,443 of 11,651 flood exclusions before the border rule. Removing or permuting targets left support unchanged in all 47 tiles. Selective coverage limits where future results apply. Its effect on model scores is unknown.
 
 These are tile-pixel counts for one development activation before geographic deduplication. The audit excluded all 19,124,231 pixels labelled `255`, including 17 marked valid by the separate validity mask. Inputs alone determine coverage. Labels enter only when calculating eligibility and summarizing losses.
 
@@ -45,19 +45,19 @@ These are tile-pixel counts for one development activation before geographic ded
 
 All 517 raster headers passed the sample-specific 1 micrometre corner-displacement check. The original exact-transform test still fails for 42 elevation rasters. Maximum displacement was 1.87 nanometres on the nominal 10 m grid.
 
-The September 8, 2023 and January 3, 2024 Sentinel-1A acquisitions were 117 calendar days apart and used relative orbits 117 and 66, respectively. Cross-date feature matches varied by area. Viewing geometry, seasonal change and flooding complicate interpretation. No imagery was shifted. Independent stable landmarks are still needed to assess physical correspondence.
+The five Sentinel-1A products link to all 47 tiles. The pre-event acquisition used ascending track 117 on 8 September 2023. The event acquisition used descending track 66 on 3 January 2024. The 117-day gap, season and viewing geometry complicate change attribution. Incidence angles remain unavailable.
+
+All 51 synthetic localization controls passed. Of 752 windows screened, 748 had fully clear, valid optical coverage. No independent landmark measurements or reference uncertainty bounds were available. Physical displacement remains unknown. No images were shifted.
 
 ### Signal, terrain and reconstruction
 
-- **Radar.** The audit found 72,382 zeros and two nonfinite band entries. The two nonfinite entries share one pixel. The cause of the localized event-time VV peak of 15,928 remains unresolved. Raw values are preserved.
-- **Terrain.** Copernicus GLO-30 is a surface model resampled to the radar grid. The upstream resampling kernel remains unknown. Real slope diagnostics require verified units, spacing, neighborhood support and seam checks.
-- **Synthetic validation.** Terrain controls, E1–E4 loaders and overlapping and nonoverlapping reconstruction passed. Four synthetic GeoTIFFs preserved their values and georeferencing on readback. Validation on real multichannel inputs remains pending.
+- **Radar.** All 72,382 zero entries passed the source masks. Zero has no finite logarithm and its physical meaning remains unresolved. Two nonfinite entries share one ignored location. The event VV maximum of 15,928 remains unexplained.
+- **Terrain.** All 47 surface model interiors passed diagnostic slope checks. No shared edge exceeded the screening threshold across 67 edges. Cross-tile continuity remains unverified, so the outer pixel ring stays unsupported. The distributed vertical datum and resampling kernel remain uncertain. GLO-30 resampled to a 10 m grid does not supply native 10 m terrain detail.
+- **Reconstruction.** Synthetic exports and loader checks passed. Real multichannel reconstruction and loader checks remain outstanding.
 
 ## Next checkpoint
 
-Resume at **Cell 7** in the private Colab CPU workflow. The [acquisition geometry script](04_src/geospatial/geometry_v1.py) is prepared and awaits Colab execution. It verifies the mounted workspace and prior evidence, then checks the five known radar products against public metadata. No new imagery is required.
-
-Follow the [frozen diagnostic protocol](05_configs/stage02_continuation_v1.md) for independent feature checks, radar anomaly analysis, coverage sensitivity and terrain seams. Keep EMSR712 development-only and EMSR215, EMSR261 and EMSR713 on hold. Return findings for Master review before releasing real products, including any inconclusive results.
+Validate private EMSR712 engineering fixtures under the Stage 02 review conditions. Keep EMSR215, EMSR261 and EMSR713 on hold. Report coverage and acquisition geometry alongside future comparisons. Preserve the original [diagnostic protocol](05_configs/stage02_continuation_v1.md) and all failed runs.
 
 ## Planned comparison
 
