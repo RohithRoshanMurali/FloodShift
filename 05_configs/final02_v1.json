@@ -1,0 +1,18 @@
+{
+ "scope":"D20-D24 private engineering only, EMSR712 on distributed grids. D17 inconclusive. No scientific release.",
+ "pilot":"numeric minimum bbox in area 10 then 3, no label selection",
+ "anchor":"s1grd_post EPSG:32632 PixelIsArea, original affine. Preserve all source grids. No warp.",
+ "channels":["pre_VV","pre_VH","post_VV","post_VH","surface","apparent_slope"],
+ "units":["dB","dB","dB","dB","m","degree"],
+ "variants":{"E1":[2,3],"E2":[0,1,2,3],"E3":[0,1,2,3,4],"E4":[0,1,2,3,4,5]},
+ "storage":"lossless NPY float32 explicit NaN outside each support. Untouched float32 power preserved. Bool flags. Separate uint8 targets. Lossless GeoTIFF reconstructions.",
+ "input_flags":["support x6","paired x1","native x5","zero x4","nonfinite x4","review >=15928 x4"],
+ "transform":"10 log10 float64 only positive finite native. Full DSM float64 central differences east and north, degrees atan hypot, measured grid metres, all nine neighbors, one-cell ring invalid. No halo.",
+ "paired":"AND of six valid channels, external to features. Match immutable 18 masks and three D18 masks. No target in input computation.",
+ "target":"validity 1 and class 0,1,2. Always ignore 255. Reject other codes. Score on eligibility AND paired.",
+ "window":256,"stride":256,"order":"tile then row then column, no pruning","batch":7,"passes":2,"drop_last":false,"seed":42,
+ "checks":"Exact supported casts, geolocation, masks, IDs and deterministic ordered hashes. Independent source windows with DSM context only within parent. Slope abs <=1e-6 degrees float64. Synthetic stride 128, 49 windows, absolute <=1e-6 rtol 0. Finalization brief counts mandatory.",
+ "geometry":"opposite pass. Pre ascending track 117 2023-09-08. Event descending track 66 2024-01-03. Incidence, pixel-level provenance, distributed vertical datum and kernel unverified.",
+ "rights":"Private only. GEOID-Flood v1.1, Contains modified Copernicus Sentinel data 2023, 2024. Modified Copernicus DEM and CEMS references. Preserve linked access record and publisher notices. No redistribution.",
+ "scratch_min_bytes":600000000,"pilot_filesystem_min_bytes":500000000
+}

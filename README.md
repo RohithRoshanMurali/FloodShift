@@ -2,9 +2,9 @@
 
 How does adding surface elevation and slope to Sentinel-1 radar imagery change temporary floodwater maps for unseen floods? FloodShift also asks whether predicted flood probabilities become more reliable.
 
-**26 December 2026 · Stage 02 diagnostics complete · Real-data validation pending**
+**27 December 2026 · Stage 02 conditionally complete · Stage 03A authorized**
 
-FloodShift evaluates the grids supplied with GEOID-Flood. The audit found substantial differences in coverage across water classes and locations. Independent physical alignment remains unverified. Gate 1 remains conditional, Gate 2 is pending and Stage 03 has not started. No flood model has been trained or evaluated.
+The CPU pipeline passed real-data engineering checks on one development flood, EMSR712. The checks establish that the pipeline preserves observations on the supplied grids. Independent physical alignment remains unverified. Gate 1 remains conditional and Gate 2 is pending. No flood model has been trained or evaluated.
 
 ## What the dataset audit revealed
 
@@ -33,7 +33,7 @@ The provisional comparison requires positive finite power in all four radar chan
 | Reference class | Eligible | Radar and elevation exclusions | Additional border exclusions | Retained | Total loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Background | 28,377,652 | 15,785 | 104,197 | 28,257,670 | 0.423% |
-| Permanent water | 566,258 | 26,895 | 2,406 | 536,957 | 5.175% |
+| Permanent water | 566,258 | 26,895 | 2,406 | 536,957 | 5.174% |
 | Temporary floodwater | 1,214,931 | 11,651 | 4,376 | 1,198,904 | 1.319% |
 | **Total** | **30,158,841** | **54,331** | **110,979** | **29,993,531** | **0.548%** |
 
@@ -53,11 +53,23 @@ All 51 synthetic localization controls passed. Of 752 windows screened, 748 had 
 
 - **Radar.** All 72,382 zero entries passed the source masks. Zero has no finite logarithm and its physical meaning remains unresolved. Two nonfinite entries share one ignored location. The event VV maximum of 15,928 remains unexplained.
 - **Terrain.** All 47 surface model interiors passed diagnostic slope checks. No shared edge exceeded the screening threshold across 67 edges. Cross-tile continuity remains unverified, so the outer pixel ring stays unsupported. The distributed vertical datum and resampling kernel remain uncertain. GLO-30 resampled to a 10 m grid does not supply native 10 m terrain detail.
-- **Reconstruction.** Synthetic exports and loader checks passed. Real multichannel reconstruction and loader checks remain outstanding.
+
+### Engineering validation on real tiles
+
+The two-tile pilot and 45 remaining tiles produced 752 unique 256 × 256 windows, 16 per tile. All windows were retained. **205 windows had no eligible scoring cells** despite having supported inputs. These windows must remain distinct from observed flood-free areas.
+
+| Check | Result |
+| --- | --- |
+| CPU PyTorch loaders | E1–E4 each returned 107 batches of seven windows and a final batch of three |
+| Input independence | All 3,008 variant-window hashes matched with targets absent, present or permuted |
+| Real reconstruction | All 47 tiles passed lossless feature, mask, label and grid readback checks |
+| Overlap handling | 2,303 synthetic score windows at stride 128 reconstructed with zero maximum error |
+
+The archived features preserve unsupported values as NaN with explicit masks. Training still requires a tested policy for handling these values, including their effect on neighboring pixels.
 
 ## Next checkpoint
 
-Validate private EMSR712 engineering fixtures under the Stage 02 review conditions. Keep EMSR215, EMSR261 and EMSR713 on hold. Report coverage and acquisition geometry alongside future comparisons. Preserve the original [diagnostic protocol](05_configs/stage02_continuation_v1.md) and all failed runs.
+Stage 03A covers metadata-based disaster grouping, leakage checks, descriptive analysis of EMSR712 and a draft evaluation plan. EMSR215, EMSR261 and EMSR713 remain on hold. No additional imagery, binding splits, model fitting or independent evaluation is authorized. The plan must address acquisition geometry and unequal coverage before Gate 2.
 
 ## Planned comparison
 
