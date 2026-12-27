@@ -1,0 +1,11 @@
+{
+ "scope":"Private D25-D28 CPU only. DRAFT. No decisions or fit.",
+ "registry_prefix_sha256":"1edd8a637c6283057a31306d7e024298bd88a5a05b3169978eb5fbd126d4dbac",
+ "revision":"5952ee373f64fdb2a8f45705d78e78d44a62afcd",
+ "fields":"event_id tile_id bbox_id utm_crs event_time delineation_time_pre delineation_time_post countries_set macro_areas_set split s1_pre_products s1_post_products s2_pre_products catalog wkt",
+ "exposure":{"EMSR712":"development only, all dates, only manifest arrays","EMSR215":"spatial hold","EMSR261":"spatial hold","EMSR713":"temporal hold","*":"protected metadata only, including vendor train. Block all unresolved links."},
+ "checks":"31 historical rows, receipt pins, all read inputs hashed. 12236 distinct keys, 219 IDs, 964 areas, 65 countries, 50 repeats incl 41 train/test. Verify convex rings, test geographic interpretation via WGS84 UTM side and EMSR712 residuals within 2 m. No authoritative CRS implies provisional screening only. Compare exact WKT topology with original. 47 tiles, 752 windows, 205 empty, 49018846 common, 30158841 eligible, 29993531 scored and class checks.",
+ "screen":"All shared products or positive overlaps blocked. Review touching. Potential linked disasters if event intervals within 14 days and same country or nearest centers within 500 km. Flag dates globally within 14 days. Quarantine explicit holds and all risk endpoints except reserved 712. Neither overlap nor time proves linkage.",
+ "draft":"Main only, sort remaining singletons by SHA256 of D03A plus event ID. Include 712 as development. Compare 30 and 60 total capped by availability, 60/20/20. Hold additional chronology apart. No release.",
+ "eda":"No window filtering. Native and supported counts, eligibility, scoring, zeros, nonfinite, tails. Min, quartiles and max per positive radar, dB, DSM and supported slope on own support, common and scored classes. Area/tile totals. No normalized features."
+}
