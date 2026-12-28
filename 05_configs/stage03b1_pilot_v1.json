@@ -1,0 +1,18 @@
+{
+  "prefix": "bc1122b7f01e031481409b9739073a4f8577957c96fda26c4dec573584e15c27",
+  "parent": "20261228T072647Z_6543e2a531",
+  "inputs": {
+    "00_project_management/master_charter/FloodShift_Master_Record_009.md": "08a349f0f6f1d872584abadc0ee165e2e0fc23817355d0d434d263187c3ba5ac",
+    "00_project_management/decision_logs/FloodShift_Scientific_Decisions_009.md": "277ef4b7f74c4701b1d270d30ad1ea10f51d7e3cf1c8b5693bd2d4f99e48b028",
+    "00_project_management/stage_reports/FloodShift_Stage_03B1_Continuation_Master_Review.md": "10e3103576249646636c7d5990f7a32f5005b6d46e578c00f0b66a01d10233d9",
+    "00_project_management/stage_reports/FloodShift_Stage_03B1_Evidence_Pilot_Proposal.md": "13d3d5c7b9ecbba05ddedb81d89ce2f52e02535861ad7d949896fb9b6b8af46d",
+    "00_project_management/stage_reports/FloodShift_Stage_03B1_Pilot_Key_Template.csv": "cdad97183ede398e8208127224dc3930ff59a737fec67b4b1b1e47a9e0bcaf3b",
+    "00_project_management/stage_reports/FloodShift_Stage_03B1_Pilot_Source_Plan.md": "a19d3dd85101546c2bfb5e69fc5b883d5d5a3e246dd460f2e4409fcf63ad63b6"
+  },
+  "scripts": {
+    "04_src/evaluation/b1pilot_checks_v1.py": "700d13cf9d91d1d3a0540a56e9130b721a5c029c05e5c4728bbe418849386e75",
+    "04_src/evaluation/b1pilot_run_v1.py": "d88075233cc8f4b6b4297b3b6f887ffa00a66aaa9054cd78f4154488bbf8042c",
+    "04_src/evaluation/b1pilot_v1.py": "06ccb089a84388e625236d92d758ed3b7121db18265ae70c149e08133b1d08f4"
+  },
+  "scope": "Synthetic only. All checks required. No network or live ingestion. D01-D45."
+}

@@ -1,0 +1,8 @@
+{
+  "seed": 42, "roles": {"train":14,"validation":5,"test":5},
+  "min_tiles":5, "max_tiles":60, "fixture":"EMSR712", "inactive":true,
+  "prefix":"a8ab4778b4f76b293e51d8d84db3380a77686b9672edc791a1ea1e42efbc7187",
+  "parent":"20261228T072300Z_2cb40f97e5",
+  "algorithm":"Remove all holds per prompt and fixture neighbors. Greedy least represented available region, then unseen country string first, lowest remaining degree, SHA256(42:pick:ID), ID. Remove neighbors each step. If short, exact include/exclude search to target or largest. For 20000 rounds i from zero sort by SHA256(42:i:ID), ID. Cut 14/5/5 in order. Maximize sum of distinct region counts per role, minimize maximum then sum absolute tile residuals |24*T_role - n_role*T_all|, then earliest round. No outcome fields.",
+  "rounds":20000
+}
