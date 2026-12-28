@@ -1,0 +1,5 @@
+[
+ "from google.colab import drive\nfrom pathlib import Path\nimport os, sys\ndrive.mount('/content/drive')\nos.chdir(Path('/content/drive/MyDrive/My_Projects/Repositories/FloodShift'))\nsys.dont_write_bytecode = True\nsys.path.insert(0, str(Path('04_src/stage03b3').resolve()))\nimport live_v3 as flood\nindex = None\nindex = flood.inspect_index()",
+ "worker = None\nphase = input('Phase (resume, scale, verify): ').strip()\nworker = flood.launch(index, phase)",
+ "flood.proceed(worker)"
+]
